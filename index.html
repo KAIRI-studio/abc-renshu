@@ -71,7 +71,7 @@
     .btn:disabled { background: #f0f3f9; border-color: #e0e6f3; color: #596783; }
     .primary { background: var(--blue); color: white; border-color: var(--blue); }
     .btn:active:not(:disabled), .option:active:not(:disabled) { transform: translateY(1px); }
-    @media (hover: hover) {
+    @media(hover: hover) {
       .btn:hover:not(:disabled), .option:hover:not(:disabled) { box-shadow: inset 0 0 0 2px #2548c54d; }
       .primary:hover:not(:disabled) { background: #203da5; }
     }
@@ -128,7 +128,7 @@
     #retry { margin-bottom: 10px; }
     .credits { margin-top: 18px; text-align: center; font-size: 12px; }
     .credits a { color: var(--muted); text-underline-offset: 3px; }
-    @media (max-width: 560px) {
+    @media((max-width:560px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))) {
       .hero { grid-template-columns: minmax(0,1fr); gap: 4px; padding: 17px 15px 8px; text-align: center; }
       h1 b { margin-inline: auto; }
       .cast { height: clamp(126px, 37vw, 170px); max-width: 245px; }
@@ -138,12 +138,12 @@
       fieldset { margin-bottom: 17px; }
       .intro { font-size: 12px; margin-top: 7px; }
     }
-    @media (max-height: 640px) and (max-width: 560px) {
+    @media(max-height: 640px) and ((max-width:560px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))) {
       .shell { padding-top: 8px; }
       .top { min-height: 44px; }
       .top .btn { min-height: 44px; }
     }
-    @media (max-height: 740px) and (max-width: 560px) {
+    @media(max-height: 740px) and ((max-width:560px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))) {
       .hero { padding-top: 12px; }
       .cast { height: clamp(90px, 26vw, 116px); }
       .inside { padding: 14px 15px 18px; }
@@ -151,7 +151,7 @@
       .shell { padding-top: 8px; padding-bottom: 16px; }
       .credits { margin-top: 12px; }
     }
-    @media (orientation: landscape) and (max-height: 560px) {
+    @media(orientation: landscape) and (max-height: 560px) and (not ((pointer:coarse) and (orientation:landscape) and (max-height:600px))) {
       .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); padding: 12px 24px; text-align: left; }
       h1 b { margin-inline: 0; font-size: 54px; }
       h1 { font-size: 27px; }
@@ -192,19 +192,19 @@
     .option.correct, .option.wrong { border-width: 2px; box-shadow: none; }
     .score { background: radial-gradient(ellipse at 80% 56%, #ffe18b 0 22%, transparent 23%), #fff4cd; border-color: #ecd89c; }
     .credits a { text-decoration-color: #a1b0c2; }
-    @media (max-width: 560px) and (orientation: portrait) {
+    @media(((max-width:560px) and (orientation:portrait)) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))) {
       .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2px 5px; text-align: left; padding: 18px 15px; }
       .hero h1 b { margin-inline: 0; font-size: clamp(43px, 12.5vw, 65px); }
       .hero .cast { height: clamp(110px, 32vw, 162px); }
       .intro { text-wrap: pretty; }
     }
-    @media (max-width: 370px) {
+    @media(max-width: 370px) {
       .top { gap: 5px; }
       .brand { font-size: 12px; gap: 5px; }
       .brand-mark { width: 24px; height: 26px; }
       .top .btn { padding-inline: 7px; }
     }
-    @media (forced-colors: active) {
+    @media(forced-colors: active) {
       .effects-sound input { appearance: auto; }
       .effects-sound input::before { display: none; }
     }
@@ -413,12 +413,13 @@ a.title-guide:focus-visible{outline:2px solid currentColor;outline-offset:2px}
       const width = viewport.clientWidth - parseFloat(inset.paddingLeft) - parseFloat(inset.paddingRight);
       const height = viewport.clientHeight - parseFloat(inset.paddingTop) - parseFloat(inset.paddingBottom);
       if (width <= 0 || height <= 0) return;
-      const layoutWidth = Math.min(820, width);
+      const phoneLandscape = window.matchMedia("((pointer:coarse) and (orientation:landscape) and (max-height:600px))").matches;
+      const layoutWidth = Math.min(phoneLandscape ? 390 : 820, width);
       game.style.width = layoutWidth + 'px';
       const naturalHeight = game.offsetHeight;
       if (!naturalHeight) return;
       // Measure the untransformed layout: scaling cannot feed back into its height.
-      const minScale = window.matchMedia('(pointer: coarse)').matches ? 0.92 : 0.65;
+      const minScale = phoneLandscape ? 0.6 : window.matchMedia('(pointer: coarse)').matches ? 0.92 : 0.65;
       const scale = Math.max(minScale, Math.min(1, height / naturalHeight));
       game.style.transform = 'scale(' + scale + ')';
       frame.style.width = (layoutWidth * scale) + 'px';
